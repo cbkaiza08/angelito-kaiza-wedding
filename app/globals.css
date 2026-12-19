@@ -1605,12 +1605,13 @@ body {
 }
 
 
+
 .wedding-music {
-  position: fixed;
+  position: absolute;
   top: 20px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 9999;
+  z-index: 100;
 
   display: flex;
   align-items: center;
@@ -1625,68 +1626,19 @@ body {
   color: #292920;
   border: 1px solid #292920;
   border-radius: 50px;
-
   box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
-}
-
-.music-note {
-  font-size: 28px;
-}
-
-.music-info {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 125px;
-}
-
-.music-label {
-  font-size: 10px;
-  letter-spacing: 3px;
-}
-
-.music-title {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.wedding-music button {
-  border: none;
-  background: transparent;
-  color: #292920;
-  font-size: 19px;
-  cursor: pointer;
-  padding: 5px;
-}
-
-.wedding-music button:hover {
-  opacity: 0.6;
 }
 
 @media (max-width: 600px) {
   .wedding-music {
-    top: 12px;
     min-width: unset;
     width: calc(100% - 40px);
     max-width: 390px;
     gap: 12px;
     padding: 12px 16px;
   }
-
-  .music-info {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .music-title {
-    font-size: 17px;
-  }
-
-  .music-note {
-    font-size: 23px;
-  }
 }
+
 
 
 /* Floating wedding navigation */
@@ -1713,4 +1665,30 @@ nav.wedding-nav {
 .wedding-nav-links {
   max-height: 70vh;
   overflow-y: auto;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 9998;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px 20px;
+  background: #f5f6eb;
+  border-bottom: 1px solid rgba(41, 41, 32, 0.3);
+}
+
+.site-header .wedding-music {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 10px;
+  }
 }

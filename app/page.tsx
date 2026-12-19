@@ -7,9 +7,10 @@ export default function Home() {
   return (
     <main className="wedding-page">
 
-      {/* Navigation */}
-      
-        <WeddingMusic />
+     {/* Wedding Header */}
+<header className="site-header">
+  <WeddingMusic />
+</header>
      
 <WeddingNavigation />
 

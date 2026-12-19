@@ -104,7 +104,7 @@ export default function Home() {
             <p>ENERO 15, 2027</p>
 
             <img
-  src="/church.jpg"
+  src="/Church.jpg"
   alt="San Guillermo Parish Church"
   className="venue-image"
 />
@@ -133,7 +133,7 @@ export default function Home() {
             <p>Pica-pica bago magsimula ang programa</p>
 
             <img
-  src="/reception.jpg"
+  src="/Reception.jpg"
   alt="Eleganzia Lakeview Resort"
   className="venue-image"
 />

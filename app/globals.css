@@ -1605,81 +1605,59 @@ body {
 }
 
 
-
 .wedding-music {
   position: fixed;
-  top: 15px;
+  top: 20px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 9999;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  width: fit-content;
-  margin: 0;
-  padding: 10px 22px;
+  gap: 22px;
+
+  width: max-content;
+  min-width: 390px;
+  padding: 16px 30px;
+
   background: #f5f6eb;
-  border: 1px solid #292920;
   color: #292920;
-  border-radius: 40px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+  border: 1px solid #292920;
+  border-radius: 50px;
+
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
 }
 
 .music-note {
-  font-size: 22px;
+  font-size: 28px;
 }
 
 .music-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
+  min-width: 125px;
 }
 
 .music-label {
-  font-size: 8px;
-  letter-spacing: 2px;
+  font-size: 10px;
+  letter-spacing: 3px;
 }
 
 .music-title {
   font-family: "Cormorant Garamond", serif;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: bold;
 }
 
 .wedding-music button {
   border: none;
   background: transparent;
   color: #292920;
+  font-size: 19px;
   cursor: pointer;
-  font-size: 15px;
-  padding: 4px;
-}
-
-.wedding-music button:hover {
-  opacity: 0.6;
-}
-
-@media (max-width: 600px) {
-  .wedding-music {
-    gap: 8px;
-    padding: 9px 14px;
-    margin: 12px auto;
-  }
-
-  .music-title {
-    font-size: 13px;
-  }
-}
-
-
-.wedding-music button {
-  border: none;
-  background: transparent;
-  color: #292920;
-  cursor: pointer;
-  font-size: 15px;
-  padding: 4px;
+  padding: 5px;
 }
 
 .wedding-music button:hover {
@@ -1689,15 +1667,27 @@ body {
 @media (max-width: 600px) {
   .wedding-music {
     top: 12px;
-    right: 12px;
-    gap: 8px;
-    padding: 9px 12px;
+    min-width: unset;
+    width: calc(100% - 40px);
+    max-width: 390px;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .music-info {
+    flex: 1;
+    min-width: 0;
   }
 
   .music-title {
-    font-size: 13px;
+    font-size: 17px;
+  }
+
+  .music-note {
+    font-size: 23px;
   }
 }
+
 
 /* Floating wedding navigation */
 nav.wedding-nav {

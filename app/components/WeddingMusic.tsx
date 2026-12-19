@@ -16,8 +16,41 @@ const songs = [
 
 export default function WeddingMusic() {
   const audioRef = useRef<HTMLAudioElement>(null);
+  const hasStarted = useRef(false);
+
   const [currentSong, setCurrentSong] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+
+  const playMusic = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    try {
+      await audio.play();
+      hasStarted.current = true;
+      setIsPlaying(true);
+    } catch {
+      setIsPlaying(false);
+    }
+  };
+
+  useEffect(() => {
+    const startOnInteraction = () => {
+      if (!hasStarted.current) {
+        playMusic();
+      }
+    };
+
+    document.addEventListener("click", startOnInteraction);
+    document.addEventListener("touchstart", startOnInteraction);
+    document.addEventListener("keydown", startOnInteraction);
+
+    return () => {
+      document.removeEventListener("click", startOnInteraction);
+      document.removeEventListener("touchstart", startOnInteraction);
+      document.removeEventListener("keydown", startOnInteraction);
+    };
+  }, []);
 
   useEffect(() => {
     if (isPlaying && audioRef.current) {
@@ -33,12 +66,7 @@ export default function WeddingMusic() {
       audio.pause();
       setIsPlaying(false);
     } else {
-      try {
-        await audio.play();
-        setIsPlaying(true);
-      } catch {
-        setIsPlaying(false);
-      }
+      await playMusic();
     }
   };
 
@@ -53,6 +81,7 @@ export default function WeddingMusic() {
       <audio
         ref={audioRef}
         src={songs[currentSong].src}
+        preload="auto"
         onEnded={() => changeSong(1)}
       />
 
@@ -60,14 +89,19 @@ export default function WeddingMusic() {
 
       <div className="music-info">
         <span className="music-label">NOW PLAYING</span>
-        <span className="music-title">{songs[currentSong].title}</span>
+        <span className="music-title">
+          {songs[currentSong].title}
+        </span>
       </div>
 
       <button onClick={() => changeSong(-1)} aria-label="Previous song">
         ⏮
       </button>
 
-      <button onClick={togglePlay} aria-label={isPlaying ? "Pause" : "Play"}>
+      <button
+        onClick={togglePlay}
+        aria-label={isPlaying ? "Pause music" : "Play music"}
+      >
         {isPlaying ? "Ⅱ" : "▶"}
       </button>
 

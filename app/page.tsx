@@ -29,7 +29,7 @@ export default function Home() {
         {/* Main Wedding Photo */}
 <div className="hero-photo">
   <img
-    src="/Wedding-Cover.jpg"
+    src="/wedding-cover.jpg"
     alt="Angelito and Kaiza wedding photograph"
     className="cover-image"
   />

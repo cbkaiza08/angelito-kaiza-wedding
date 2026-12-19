@@ -1692,3 +1692,31 @@ nav.wedding-nav {
     padding: 10px;
   }
 }
+
+.parent-column {
+  text-align: center;
+}
+
+.parent-column p {
+  margin: 0;
+}
+
+.deceased {
+  margin-left: 8px;
+  font-size: 1.1em;
+}
+
+.parent-proxy {
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1px dotted #292920;
+  text-align: center;
+  font-size: 0.88em;
+}
+
+.parent-proxy .proxy-label {
+  margin-bottom: 5px;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 1.15em;
+}

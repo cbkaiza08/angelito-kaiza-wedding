@@ -168,10 +168,20 @@ export default function Home() {
             G. Sotero Cabillo<br />
             Gng. Delsa Cabillo
           </p>
-          <p>
-            G. Antonio Lu †<br />
-            Gng. Josefa Baclao †
-          </p>
+
+<div className="parent-column">
+  <p>G. Antonio Lu <span className="deceased">†</span></p>
+  <p>Gng. Josefa Baclao <span className="deceased">†</span></p>
+
+  <div className="parent-proxy">
+    <p className="proxy-label">
+      Kinakatawan ng kanilang mga anak
+    </p>
+    <p>Josephine Martinez at</p>
+    <p>Josefa Rijessa Almodovar</p>
+  </div>
+</div>
+
         </div>
 
         <h3>Mga Gabay sa Aming Buhay</h3>

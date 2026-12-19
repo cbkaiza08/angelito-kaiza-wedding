@@ -279,7 +279,7 @@ export default function Home() {
       Jehannah Cayla Martinez<br />
       Aileen Joyce Alvarez<br />
       Kimfer Llaine Garais<br />
-      Kimberly Barguiros<br />
+      Kimberly Barqueros<br />
       Leigh Ann Lizardo<br />
       Anne Maloles<br />
       Noime Hernandez
